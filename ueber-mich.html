@@ -1,17 +1,17 @@
+
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Über mich</title>
 
     <!-- CSS verknüpfen -->
     <link rel="stylesheet" href="css/style.css">
 
-
-    <!-- Schriftart -->
+    <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
@@ -20,26 +20,113 @@
 <body>
 
 <header>
-    <button class="sonne-mond" type="button">
-        <img src="img/mond_light.svg" alt="Sonne">
+
+    <!-- Dark-/Lightmode-Button -->
+    <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
+        <span class="mond-symbol">☾</span>
+        <span class="sonne-symbol">☀</span>
     </button>
+
+    <!-- Navigation -->
     <nav>
         <a href="index.html">Home</a>
-        <a href="ueber-mich.html"class="active">Über mich</a>
+        <a href="ueber-mich.html" class="active">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
+
 </header>
 
 <main>
 
+    <!-- Über mich -->
+    <section class="ueber-mich">
+
+        <!-- Linker Textbereich -->
+        <div class="ueber-mich-text">
+
+            <!-- Überschrift -->
+            <h1>
+                <span class="ueber-mich-dekorativ">über</span>
+                <span class="ueber-mich-titel">mich</span>
+            </h1>
+
+            <!-- Beschreibung -->
+            <p>
+                Ich bin Michelle, ausgebildete Mediamatikerin und
+                Studentin im Bereich Multimedia Production.
+                Ich liebe es, kreativ zu sein und Dinge ästhetisch
+                zu gestalten. Besonders faszinieren mich Farben,
+                Formen und die kleinen Details. Blumen bringen
+                für mich Leben und Frische in einen Raum.
+            </p>
+
+            <!-- Vier Interessen -->
+            <div class="ueber-mich-interessen">
+
+                <!-- Kreativ -->
+                <div class="interesse">
+                    <img src="img/pinsel.png" alt="">
+                    <span>Kreativ</span>
+                </div>
+
+                <!-- Studium -->
+                <div class="interesse">
+                    <img src="img/hut.png" alt="">
+                    <span>Studium</span>
+                </div>
+
+                <!-- Blumen -->
+                <div class="interesse">
+                    <img src="img/blume.png" alt="">
+                    <span>Blumen</span>
+                </div>
+
+                <!-- Tiere -->
+                <div class="interesse">
+                    <img src="img/pfote.png" alt="">
+                    <span>Tiere</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Rechter Bildbereich -->
+        <div class="ueber-mich-bild">
+
+            <!-- Hintergrund bleibt immer gleich -->
+            <img src="img/hintergrund_light.png"
+                 alt=""
+                 class="ueber-mich-hintergrund">
+
+
+            <!-- Beschriftungen -->
+            <span class="beschriftung michelle">
+                Michelle —
+            </span>
+
+            <span class="beschriftung roesi">
+                Rösi —
+            </span>
+
+            <!-- Profilbild -->
+            <img src="img/profil.png"
+                 alt="Michelle mit ihrer Katze Rösi"
+                 class="ueber-mich-profil">
+
+        </div>
+
+    </section>
 
 </main>
 
+<!-- Footer -->
 <footer>
     <a href="impressum.html">Impressum</a>
 </footer>
-    <!-- JavaScript verknüpfen -->
-    <script src="js/script.js"></script>
+
+<!-- JavaScript verknüpfen -->
+<script src="js/script.js"></script>
 
 </body>
 </html>

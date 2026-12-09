@@ -26,6 +26,15 @@
     --footer-hoehe: 7rem;
 }
 
+/* Darkmode */
+
+html[data-theme="dark"] {
+    --farbe-hell: #4F2B2C;
+    --farbe-dunkel: #FBE7E0;
+    --farbe-altroas: #E4B7B4;
+    --farbe-rosa: #885F59;
+}
+
 /* Allgemein */
 
 * {
@@ -56,6 +65,20 @@ body {
     flex-direction: column;
 }
 
+/* Gemeinsame Hover-Effekte */
+
+button,
+a {
+    transition: transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button:hover,
+a:hover {
+    transform: scale(1.1);
+}
+
 /* Header */
 
 header {
@@ -75,7 +98,7 @@ header {
     z-index: 1000;
 }
 
-/* Dark,light Button */
+/* Dark-/Lightmode-Button */
 
 .sonne-mond {
     display: flex;
@@ -92,8 +115,29 @@ header {
     cursor: pointer;
 }
 
-.sonne-mond img {
-    width: 40%;
+.sonne-mond:hover {
+    background-color: var(--farbe-altroas);
+}
+
+/* Mond und Sonne */
+
+.mond-symbol,
+.sonne-symbol {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--farbe-hell);
+}
+
+.sonne-symbol {
+    display: none;
+}
+
+html[data-theme="dark"] .mond-symbol {
+    display: none;
+}
+
+html[data-theme="dark"] .sonne-symbol {
+    display: block;
 }
 
 /* Navigation */
@@ -105,6 +149,8 @@ header nav {
 }
 
 header nav a {
+    display: inline-block;
+
     font-family: var(--schrift-standard);
     font-size: var(--button);
     font-weight: 400;
@@ -115,8 +161,6 @@ header nav a {
 header nav a.active {
     font-weight: 700;
 }
-
-/* Hover */
 
 header nav a:hover {
     color: var(--farbe-altroas);
@@ -129,18 +173,13 @@ main {
     min-height: 0;
 }
 
-/* Drei Bildschirmabschnitte */
+/* Bildschirmabschnitte der Home-Seite */
 
-main > section {
-    min-height: 100dvh;
+main > section.hero,
+main > section.vase-info,
+main > section.bouquets {
     scroll-snap-align: start;
     scroll-snap-stop: always;
-}
-
-/* Erste Section inklusive Header */
-
-main > section:first-child {
-    min-height: calc(100dvh - var(--header-hoehe));
 }
 
 /* Hero */
@@ -156,6 +195,7 @@ main > section:first-child {
 
     width: 100%;
     height: calc(100dvh - var(--header-hoehe));
+    min-height: calc(100dvh - var(--header-hoehe));
     padding: 0 5%;
 }
 
@@ -249,6 +289,34 @@ main > section:first-child {
     transform: translateY(5%);
 }
 
+/* Einheitliche H2-Überschriften */
+
+.vase-info-text h2,
+.bouquets h2 {
+    margin: 0 0 2rem;
+    font-weight: 400;
+    line-height: 0.75;
+}
+
+/* Dekorative H2-Schrift */
+
+.vase-info-dekorativ,
+.bouquets-dekorativ {
+    display: block;
+    font-family: var(--schrift-dekorativ);
+    font-size: clamp(3rem, 8vw, var(--h2-1));
+    padding-left: 10rem;
+}
+
+/* Normale H2-Schrift */
+
+.vase-info-titel,
+.bouquets-titel {
+    display: block;
+    font-family: var(--schrift-standard);
+    font-size: clamp(3rem, 6vw, var(--h2-2));
+}
+
 /* Zweite Section: Mehr als eine Vase */
 
 .vase-info {
@@ -257,6 +325,7 @@ main > section:first-child {
     align-items: center;
 
     width: 100%;
+    min-height: 100dvh;
     padding: 5%;
     gap: 5%;
 }
@@ -269,26 +338,17 @@ main > section:first-child {
     z-index: 2;
 }
 
-.vase-info-text h2 {
-    margin: 0 0 2rem;
-    font-weight: 400;
-    line-height: 0.75;
-}
+/* Farben der zweiten Überschrift */
 
 .vase-info-dekorativ {
-    display: block;
-    font-family: var(--schrift-dekorativ);
-    font-size: clamp(3rem, 8vw, var(--h2-1));
     color: var(--farbe-altroas);
-    padding-left: 10rem;
 }
 
 .vase-info-titel {
-    display: block;
-    font-family: var(--schrift-standard);
-    font-size: clamp(3rem, 6vw, var(--h2-2));
     color: var(--farbe-dunkel);
 }
+
+/* Fliesstext */
 
 .vase-info-text p {
     margin: 0 0 1.5rem;
@@ -298,31 +358,10 @@ main > section:first-child {
     color: var(--farbe-dunkel);
 }
 
-.vase-info-text,
-.vase-info-bild {
-    transform: none;
-}
-
 /* Mehr-erfahren-Button */
 
 .vase-info-button {
-    display: inline-block;
     margin-top: 1rem;
-    padding: 0.7rem 1.5rem;
-
-    background-color: var(--farbe-dunkel);
-    color: var(--farbe-hell);
-
-    font-family: var(--schrift-standard);
-    font-size: var(--button);
-    text-decoration: none;
-
-    border-radius: 100rem;
-    cursor: pointer;
-}
-
-.vase-info-button:hover {
-    background-color: var(--farbe-altroas);
 }
 
 /* Blumenstrauss */
@@ -351,14 +390,8 @@ main > section:first-child {
     position: relative;
 
     width: 100%;
-    min-height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
-    padding: 0 5% 3%;
-    padding-top: calc(var(--header-hoehe) + 1.5rem);
-}
+    padding: calc(var(--header-hoehe) + 1.5rem) 5% 3%;
 
-/* Dritte Section inklusive Footer */
-
-main > section.bouquets {
     min-height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
 }
 
@@ -382,24 +415,15 @@ main > section.bouquets {
 .bouquets h2 {
     position: relative;
     z-index: 1;
-
-    margin: 0 0 2rem;
-    font-weight: 400;
-    line-height: 0.7;
 }
 
+/* Farben der dritten Überschrift */
+
 .bouquets-dekorativ {
-    display: block;
-    font-family: var(--schrift-dekorativ);
-    font-size: clamp(3rem, 8vw, var(--h2-1));
     color: var(--farbe-rosa);
-    padding-left: 10rem;
 }
 
 .bouquets-titel {
-    display: block;
-    font-family: var(--schrift-standard);
-    font-size: clamp(3rem, 6vw, var(--h2-2));
     color: var(--farbe-hell);
 }
 
@@ -468,7 +492,7 @@ main > section.bouquets {
     bottom: 0;
     left: 17.5%;
 
-    background-color: var(--farbe-dunkel);
+    background-color: #000000;
     opacity: 0.35;
     filter: blur(1rem);
     border-radius: 50%;
@@ -476,7 +500,173 @@ main > section.bouquets {
     z-index: 1;
 }
 
-/* Footer */
+/* ========================================
+   ÜBER-MICH-SEITE
+======================================== */
+
+/* Aufbau */
+
+.ueber-mich {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+
+    width: 100%;
+    height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
+    padding: 0 5%;
+    gap: 5%;
+}
+
+/* Linker Textbereich */
+
+.ueber-mich-text {
+    width: 42%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Überschrift */
+
+.ueber-mich-text h1 {
+    margin: 0 0 3rem;
+    font-weight: 400;
+    line-height: 0.75;
+}
+
+/* Überschrift Über mich */
+
+.ueber-mich-dekorativ {
+    display: block;
+    font-family: var(--schrift-dekorativ);
+    font-size: clamp(3rem, 8vw, var(--h2-1));
+    color: var(--farbe-altroas);
+    padding-left: 10rem;
+}
+
+.ueber-mich-titel {
+    display: block;
+    font-family: var(--schrift-standard);
+    font-size: clamp(3rem, 6vw, var(--h2-2));
+    color: var(--farbe-dunkel);
+}
+
+/* Beschreibung */
+
+.ueber-mich-text p {
+    max-width: 32rem;
+    margin: 0 0 3rem;
+
+    font-family: var(--schrift-standard);
+    font-size: var(--p);
+    line-height: 1.4;
+    color: var(--farbe-dunkel);
+}
+
+/* Interessenkacheln */
+
+.ueber-mich-interessen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.interesse {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    aspect-ratio: 1 / 1.15;
+    padding: 0.5rem;
+
+    background-color: #E4B7B4;
+    border-radius: 2rem;
+
+    font-family: var(--schrift-standard);
+    font-size: var(--p);
+    color: #4F2B2C;}
+
+.interesse img {
+    width: 55%;
+    height: 55%;
+    object-fit: contain;
+}
+
+/* Rechter Bildbereich */
+
+.ueber-mich-bild {
+    position: relative;
+    align-self: stretch;
+    width: 53%;
+}
+
+/* Hintergrund mit Kreisen und Blumenmuster */
+
+.ueber-mich-hintergrund {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 0;
+}
+
+/* Hintergrund im Lightmode */
+
+.hintergrund-dark {
+    display: none;
+}
+
+/* Hintergrund im Darkmode */
+
+html[data-theme="dark"] .hintergrund-light {
+    display: none;
+}
+
+html[data-theme="dark"] .hintergrund-dark {
+    display: block;
+}
+
+/* Freigestelltes Profilbild */
+
+.ueber-mich-profil {
+    position: absolute;
+    bottom: 0;
+    left: 15%;
+
+    width: 75%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 2;
+}
+
+/* Beschriftungen */
+
+.beschriftung {
+    position: absolute;
+    z-index: 3;
+
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+    color: var(--farbe-dunkel);
+}
+
+.michelle {
+    top: 20%;
+    left: 15%;
+}
+
+.roesi {
+    top: 45%;
+    left: 5%;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
     display: flex;
@@ -492,6 +682,8 @@ footer {
 }
 
 footer a {
+    display: inline-block;
+
     font-family: var(--schrift-standard);
     font-size: var(--button);
     font-weight: 400;

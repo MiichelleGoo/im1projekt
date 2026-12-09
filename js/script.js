@@ -9,6 +9,32 @@ if (document.querySelector(".hero")) {
     });
 }
 
+
+/* Lightmode und Darkmode */
+
+const themeButton = document.querySelector(".sonne-mond");
+
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+
+    if (themeButton) {
+        themeButton.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Lightmode aktivieren" : "Darkmode aktivieren"
+        );
+    }
+}
+
+setTheme(localStorage.getItem("theme") || "light");
+
+if (themeButton) {
+    themeButton.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme;
+        setTheme(theme === "light" ? "dark" : "light");
+    });
+}
+
 /* Button scrollen */
 
 document.querySelectorAll(".hero-button").forEach(button => {
