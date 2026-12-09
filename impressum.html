@@ -1,46 +1,135 @@
+
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Impressum</title>
 
     <!-- CSS verknüpfen -->
     <link rel="stylesheet" href="css/style.css">
 
-
-
-    <!-- Schriftart -->
+    <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
-
 </head>
+
 <body>
 
 <header>
-    <button class="sonne-mond" type="button">
-        <img src="img/mond_light.svg" alt="Sonne">
+
+    <!-- Dark-/Lightmode-Button -->
+    <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
+        <span class="mond-symbol">☾</span>
+        <span class="sonne-symbol">☀</span>
     </button>
+
+    <!-- Navigation -->
     <nav>
         <a href="index.html">Home</a>
         <a href="ueber-mich.html">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
+
 </header>
 
 <main>
 
+    <!-- Impressum-Seite -->
+    <section class="impressum">
+
+        <!-- Hauptüberschrift -->
+        <h2>Impressum</h2>
+
+        <!-- Zweispaltiger Inhalt -->
+        <div class="impressum-layout">
+
+            <!-- Linke Spalte -->
+            <div class="impressum-text">
+
+                <!-- Künstliche Intelligenz -->
+                <div class="impressum-abschnitt">
+                    <h3>Verwendung von künstlicher Intelligenz (KI)</h3>
+                    <p>
+                        Die auf dieser Website verwendeten Blumenbilder
+                        wurden mithilfe künstlicher Intelligenz (KI)
+                        erstellt. Das Bild der Vase wurde mit KI
+                        bearbeitet und angepasst. Die Gestaltung und
+                        Zusammenstellung der Website erfolgten
+                        eigenständig.
+                    </p>
+                </div>
+
+                <!-- Über diese Website -->
+                <div class="impressum-abschnitt">
+                    <h3>Über diese Website</h3>
+                    <p>
+                        Diese Website wurde im Rahmen eines Studienprojekts
+                        im Bachelorstudiengang Multimedia Production erstellt.
+                        Sie dient ausschliesslich zu gestalterischen und
+                        nicht kommerziellen Zwecken.
+                    </p>
+                </div>
+
+
+
+            </div>
+
+            <!-- Rechte Spalte -->
+            <div class="impressum-kontakt">
+
+                <!-- Verantwortliche Person -->
+                <div class="impressum-verantwortlich">
+                    <h3>Verantwortlich für diese Website</h3>
+                    <p>Michelle Gosteli</p>
+                </div>
+
+                <!-- Adresse: Ganzer Kasten anklickbar -->
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Holzikofenweg+8%2C+3007+Bern"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="kontakt-karte">
+
+                    <img src="img/pin.png" alt="">
+
+                    <div>
+                        <span class="kontakt-karte-titel">Adresse</span>
+                        <span>Holzikofenweg 8, 3007 Bern</span>
+                    </div>
+
+                </a>
+
+                <!-- E-Mail: Ganzer Kasten anklickbar -->
+                <a href="mailto:Michelle.Gosteli@students.fhgr.ch"
+                   class="kontakt-karte">
+
+                    <img src="img/breif.png" alt="">
+
+                    <div>
+                        <span class="kontakt-karte-titel">E-Mail</span>
+                        <span>Michelle.Gosteli@students.fhgr.ch</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
+<!-- Footer -->
 <footer>
     <a href="impressum.html">Impressum</a>
 </footer>
-    <!-- JavaScript verknüpfen -->
-    <script src="js/script.js"></script>
+
+<!-- JavaScript verknüpfen -->
+<script src="js/script.js"></script>
 
 </body>
 </html>

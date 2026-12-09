@@ -35,6 +35,7 @@ if (themeButton) {
     });
 }
 
+
 /* Button scrollen */
 
 document.querySelectorAll(".hero-button").forEach(button => {
