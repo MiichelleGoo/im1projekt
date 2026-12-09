@@ -25,3 +25,26 @@ window.addEventListener("wheel", e => {
     sections[i].scrollIntoView({ behavior: "smooth" });
     setTimeout(() => scrolling = false, 1200);
 }, { passive: false });
+
+/*Bilder Slider*/
+
+
+/* Automatischer Blumenstrauss-Slider */
+
+const blumen = document.querySelectorAll(".bouquet-blumen");
+let nummer = 0;
+
+setInterval(() => {
+    blumen.forEach((bild, index) => {
+        bild.style.opacity = 0;
+
+        setTimeout(() => {
+            const bildNummer = (nummer + index) % 10 + 1;
+            bild.src = `img/${bildNummer}.strauss.png`;
+            bild.alt = `Blumenstrauss ${bildNummer}`;
+            bild.style.opacity = 1;
+        }, 500);
+    });
+
+    nummer = (nummer + 1) % 10;
+}, 4000);
