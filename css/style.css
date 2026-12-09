@@ -1,0 +1,368 @@
+
+:root {
+    /* Farben */
+    --farbe-hell: #FBE7E0;
+    --farbe-dunkel: #4F2B2C;
+    --farbe-altroas: #885F59;
+    --farbe-rosa: #E4B7B4;
+
+    /* Schriftarten */
+    --schrift-standard: "Kalnia", serif;
+    --schrift-dekorativ: "Kapakana", cursive;
+
+    /* Schriftgrössen */
+    --h1-1: 16.25rem;
+    --h1-2: 15.625rem;
+
+    --h2-1: 9.375rem;
+    --h2-2: 6.25rem;
+
+    --p: 1.25rem;
+    --button: 1.5625rem;
+
+    /* Abstände */
+    --seitenabstand: 2.5vw;
+    --header-hoehe: 7rem;
+}
+
+/* Allgemein */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Scrollleiste ausblenden */
+
+html {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+/* Body */
+
+body {
+    margin: 0;
+    padding: 0 var(--seitenabstand);
+    min-height: 100vh;
+    background-color: var(--farbe-hell);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: auto;
+    height: var(--header-hoehe);
+    flex-shrink: 0;
+
+    margin: 0 calc(-1 * var(--seitenabstand));
+    padding: 0 var(--seitenabstand);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Dark,light Button */
+
+.sonne-mond {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 6%;
+    aspect-ratio: 1.6;
+    padding: 0;
+
+    background-color: var(--farbe-dunkel);
+    border: none;
+    border-radius: 100rem;
+    cursor: pointer;
+}
+
+.sonne-mond img {
+    width: 40%;
+}
+
+/* Navigation */
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+header nav a {
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+    font-weight: 400;
+    color: var(--farbe-dunkel);
+    text-decoration: none;
+}
+
+header nav a.active {
+    font-weight: 700;
+}
+
+/* Hover */
+
+header nav a:hover {
+    color: var(--farbe-altroas);
+}
+
+/* Main */
+
+main {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Drei Bildschirmabschnitte */
+
+main > section {
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* Erste Section inklusive Header */
+
+main > section:first-child {
+    min-height: calc(100dvh - var(--header-hoehe));
+}
+
+/* Hero */
+
+.hero {
+    --boden-hoehe: 24%;
+    --vase-ueberlappung: 10%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+
+    width: 100%;
+    height: 100dvh;
+    padding: 0 5%;
+}
+
+/* Dunkelroter Boden */
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: calc(-1 * var(--seitenabstand));
+    right: calc(-1 * var(--seitenabstand));
+
+    height: var(--boden-hoehe);
+    background-color: var(--farbe-dunkel);
+    z-index: 0;
+}
+
+/* Hero Text */
+
+.hero-text {
+    position: relative;
+    width: 50%;
+    z-index: 2;
+    transform: translateY(-15%);
+}
+
+.hero-text h1 {
+    margin: 0;
+    font-weight: 400;
+    line-height: 0.65;
+}
+
+.hero-blumen {
+    display: block;
+    font-family: var(--schrift-dekorativ);
+    font-size: var(--h1-1);
+    color: var(--farbe-altroas);
+}
+
+.hero-vase {
+    display: block;
+    font-family: var(--schrift-standard);
+    font-size: var(--h1-2);
+    color: var(--farbe-dunkel);
+}
+
+/* Hero Button */
+
+.hero-button {
+    display: inline-block;
+    margin-top: 5rem;
+    padding: 0.7rem 1.5rem;
+
+    background-color: var(--farbe-dunkel);
+    color: var(--farbe-hell);
+
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+
+    border: none;
+    border-radius: 100rem;
+    cursor: pointer;
+}
+
+.hero-button:hover {
+    background-color: var(--farbe-altroas);
+}
+
+/* Hero Bild */
+
+.hero-bild {
+    position: absolute;
+
+    right: 5%;
+    bottom: calc(var(--boden-hoehe) - var(--vase-ueberlappung));
+
+    width: 45%;
+    height: auto;
+
+    z-index: 1;
+}
+
+.hero-vase-bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65dvh;
+    object-fit: contain;
+
+    transform: translateY(5%);
+}
+
+/* Zweite Section: Mehr als eine Vase */
+
+.vase-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 5%;
+    gap: 5%;
+}
+
+/* Textbereich */
+
+.vase-info-text {
+    width: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+.vase-info-text h2 {
+    margin: 0 0 2rem;
+    font-weight: 400;
+    line-height: 0.75;
+    text-align: center;
+}
+
+.vase-info-dekorativ {
+    display: block;
+    font-family: var(--schrift-dekorativ);
+    font-size: clamp(3rem, 8vw, var(--h2-1));
+    color: var(--farbe-altroas);
+}
+
+.vase-info-titel {
+    display: block;
+    font-family: var(--schrift-standard);
+    font-size: clamp(3rem, 6vw, var(--h2-2));
+    color: var(--farbe-dunkel);
+}
+
+.vase-info-text p {
+    margin: 0 0 1.5rem;
+    font-family: var(--schrift-standard);
+    font-size: var(--p);
+    line-height: 1.5;
+    color: var(--farbe-dunkel);
+}
+
+.vase-info-text,
+.vase-info-bild {
+    transform: none;
+}
+
+/* Mehr-erfahren-Button */
+
+.vase-info-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.5rem;
+
+    background-color: var(--farbe-dunkel);
+    color: var(--farbe-hell);
+
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+    text-decoration: none;
+
+    border-radius: 100rem;
+    cursor: pointer;
+}
+
+.vase-info-button:hover {
+    background-color: var(--farbe-altroas);
+}
+
+/* Blumenstrauss */
+
+.vase-info-bild {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45%;
+}
+
+.vase-info-bild img {
+    display: block;
+    width: 100%;
+    max-height: 80dvh;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    width: auto;
+    margin: 0 calc(-1 * var(--seitenabstand));
+    padding: 4% var(--seitenabstand);
+
+    background-color: var(--farbe-dunkel);
+}
+
+footer a {
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+    font-weight: 400;
+    color: var(--farbe-hell);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--farbe-altroas);
+}
