@@ -9,7 +9,7 @@
     <title>Kontakt</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261228-2">
 
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,19 +19,30 @@
 </head>
 <body>
 
+
 <header>
 
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
-        <span class="mond-symbol">☾</span>
-        <span class="sonne-symbol">☀</span>
+        <span class="mond-symbol">☾&#xFE0E;</span>
+        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+
+    <!-- Burgermenü für Mobile -->
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="hauptnavigation">
+        <span></span>
+        <span></span>
+        <span></span>
     </button>
 
     <!-- Navigation -->
-    <nav>
-        <a href="index.html">Home</a>
+    <nav id="hauptnavigation">
+        <a href="index.html" >Home</a>
         <a href="ueber-mich.html">Über mich</a>
-        <a href="kontakt.html" class="active">Kontakt</a>
+        <a href="kontakt.html"class="active">Kontakt</a>
     </nav>
 
 </header>
@@ -45,10 +56,10 @@
         <div class="kontakt-inhalt">
 
             <!-- Überschrift -->
-            <h1>
+            <h2>
                 <span class="kontakt-dekorativ">kontaktier</span>
                 <span class="kontakt-titel">mich</span>
-            </h1>
+            </h2>
 
             <!-- Einleitung -->
             <p class="kontakt-einleitung">
@@ -139,8 +150,8 @@
 
                 <img src="img/breif.png" alt="">
 
-                <div>
-                    <span class="kontakt-karte-titel">E-Mail</span>
+                <div class="kontakt-karte-titel">
+                    <span>E-Mail</span>
                     <span>Michelle.Gosteli@students.fhgr.ch</span>
                 </div>
 

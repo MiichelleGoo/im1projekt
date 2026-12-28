@@ -79,12 +79,15 @@ a:hover {
     transform: scale(1.1);
 }
 
-/* Header */
+/* ========================================
+   HEADER
+======================================== */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--farbe-hell);
 
     width: auto;
     height: var(--header-hoehe);
@@ -166,7 +169,15 @@ header nav a:hover {
     color: var(--farbe-altroas);
 }
 
-/* Main */
+/* Burgermenü auf Desktop ausblenden */
+
+.menu-toggle {
+    display: none;
+}
+
+/* ========================================
+   MAIN
+======================================== */
 
 main {
     flex: 1;
@@ -182,7 +193,9 @@ main > section.bouquets {
     scroll-snap-stop: always;
 }
 
-/* Hero */
+/* ========================================
+   HOME – ERSTE SECTION
+======================================== */
 
 .hero {
     --boden-hoehe: 24%;
@@ -289,7 +302,9 @@ main > section.bouquets {
     transform: translateY(5%);
 }
 
-/* Einheitliche H2-Überschriften */
+/* ========================================
+   EINHEITLICHE H2-ÜBERSCHRIFTEN
+======================================== */
 
 .vase-info-text h2,
 .bouquets h2 {
@@ -317,7 +332,9 @@ main > section.bouquets {
     font-size: clamp(3rem, 6vw, var(--h2-2));
 }
 
-/* Zweite Section: Mehr als eine Vase */
+/* ========================================
+   HOME – ZWEITE SECTION
+======================================== */
 
 .vase-info {
     display: flex;
@@ -338,7 +355,7 @@ main > section.bouquets {
     z-index: 2;
 }
 
-/* Farben der zweiten Überschrift */
+/* Farben der Überschrift */
 
 .vase-info-dekorativ {
     color: var(--farbe-altroas);
@@ -352,6 +369,7 @@ main > section.bouquets {
 
 .vase-info-text p {
     margin: 0 0 1.5rem;
+
     font-family: var(--schrift-standard);
     font-size: var(--p);
     line-height: 1.5;
@@ -381,7 +399,9 @@ main > section.bouquets {
     object-fit: contain;
 }
 
-/* Dritte Section: Viele Bouquets, eine Vase */
+/* ========================================
+   HOME – DRITTE SECTION
+======================================== */
 
 .bouquets {
     display: flex;
@@ -392,7 +412,9 @@ main > section.bouquets {
     width: 100%;
     padding: calc(var(--header-hoehe) + 1.5rem) 5% 3%;
 
-    min-height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
 }
 
 /* Dunkelroter Hintergrund */
@@ -417,7 +439,7 @@ main > section.bouquets {
     z-index: 1;
 }
 
-/* Farben der dritten Überschrift */
+/* Farben der Überschrift */
 
 .bouquets-dekorativ {
     color: var(--farbe-rosa);
@@ -513,7 +535,9 @@ main > section.bouquets {
     position: relative;
 
     width: 100%;
-    height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
+    height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
     padding: 0 5%;
     gap: 5%;
 }
@@ -533,8 +557,6 @@ main > section.bouquets {
     font-weight: 400;
     line-height: 0.75;
 }
-
-/* Überschrift Über mich */
 
 .ueber-mich-dekorativ {
     display: block;
@@ -586,7 +608,8 @@ main > section.bouquets {
 
     font-family: var(--schrift-standard);
     font-size: var(--p);
-    color: #4F2B2C;}
+    color: #4F2B2C;
+}
 
 .interesse img {
     width: 55%;
@@ -602,12 +625,13 @@ main > section.bouquets {
     width: 53%;
 }
 
-/* Hintergrund mit Kreisen und Blumenmuster */
+/* Hintergrund mit Kreisen */
 
 .ueber-mich-hintergrund {
     position: absolute;
     width: 100%;
     height: 100%;
+
     object-fit: contain;
     z-index: 0;
 }
@@ -632,6 +656,7 @@ html[data-theme="dark"] .hintergrund-dark {
 
 .ueber-mich-profil {
     position: absolute;
+
     bottom: 0;
     left: 15%;
 
@@ -664,7 +689,6 @@ html[data-theme="dark"] .hintergrund-dark {
     left: 5%;
 }
 
-
 /* ========================================
    KONTAKT-SEITE
 ======================================== */
@@ -678,7 +702,9 @@ html[data-theme="dark"] .hintergrund-dark {
     position: relative;
 
     width: 100%;
-    height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
+    height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
     padding: 1rem 5% 2.5rem;
     gap: 8%;
 }
@@ -711,11 +737,16 @@ html[data-theme="dark"] .hintergrund-dark {
     font-size: clamp(3rem, 6vw, var(--h2-2));
     color: var(--farbe-dunkel);
 }
+.kontakt-dekorativ,
+.kontakt-titel {
+    font-weight: 400;
+}
 
 /* Einleitung */
 
 .kontakt-einleitung {
     margin: 0 0 2rem;
+
     font-family: var(--schrift-standard);
     font-size: var(--p);
     line-height: 1.4;
@@ -897,7 +928,6 @@ html[data-theme="dark"] .hintergrund-dark {
     color: #885F59;
 }
 
-
 /* ========================================
    BESTÄTIGUNGSSEITE
 ======================================== */
@@ -908,9 +938,10 @@ html[data-theme="dark"] .hintergrund-dark {
     justify-content: space-between;
 
     width: 100%;
-    min-height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
-    padding: 2rem 5% 3rem;
-    padding-top: 5rem;
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
+    padding: 5rem 5% 3rem;
 }
 
 /* Inhalt */
@@ -971,7 +1002,6 @@ html[data-theme="dark"] .hintergrund-dark {
     background-color: var(--farbe-altroas);
 }
 
-
 /* ========================================
    IMPRESSUM-SEITE
 ======================================== */
@@ -980,7 +1010,9 @@ html[data-theme="dark"] .hintergrund-dark {
 
 .impressum {
     width: 100%;
-    min-height: calc(100dvh - var(--header-hoehe) - var(--footer-hoehe));
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
     padding: 2rem 5% 3rem;
 }
 
@@ -1056,9 +1088,6 @@ html[data-theme="dark"] .hintergrund-dark {
     margin-bottom: 1rem;
 }
 
-
-
-
 /* ========================================
    FOOTER
 ======================================== */
@@ -1089,5 +1118,831 @@ footer a {
 footer a:hover {
     color: var(--farbe-altroas);
 }
+
+
+/* ========================================
+   MOBILE – STARTSEITE
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Allgemeine Einstellungen */
+
+    :root {
+        --seitenabstand: 4vw;
+        --header-hoehe: 4.7rem;
+        --header-hoehe: 5rem;
+        --footer-hoehe: 4rem;
+        --p: 0.85rem;
+        --button: 0.8rem;
+    }
+
+    html,
+    body {
+        overflow-x: clip;
+        overscroll-behavior-y: none;
+    }
+
+    /* Header */
+
+    header {
+        height: var(--header-hoehe);
+        background-color: var(--farbe-hell);
+    }
+
+    /* Dark-/Lightmode */
+
+    .sonne-mond {
+        width: 3.5rem;
+        height: 2.2rem;
+        aspect-ratio: auto;
+    }
+
+    .mond-symbol,
+    .sonne-symbol {
+        font-size: 1.4rem;
+    }
+
+    /* Burgermenü */
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.3rem;
+
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 1.5rem;
+        height: 2px;
+        background-color: var(--farbe-dunkel);
+        border-radius: 1rem;
+
+        transition: transform 0.3s ease,
+        opacity 0.3s ease;
+    }
+
+    /* Burgermenü zu Kreuz */
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(0.4rem) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-0.4rem) rotate(-45deg);
+    }
+
+    /* Mobile Navigation */
+
+    header nav {
+        display: none;
+        position: absolute;
+
+        top: var(--header-hoehe);
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+
+        padding: 2rem;
+        background-color: var(--farbe-hell);
+    }
+
+    header nav.menu-open {
+        display: flex;
+    }
+
+    header nav a {
+        font-size: 1.25rem;
+    }
+
+    /* Scrollposition */
+
+    .hero,
+    .vase-info,
+    .bouquets {
+        scroll-margin-top: var(--header-hoehe);
+    }
+
+    /* ========================================
+       MOBILE – ERSTE SECTION
+    ======================================== */
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+
+        position: relative;
+        width: 100%;
+        height: calc(100svh - var(--header-hoehe));
+        min-height: 0;
+        padding: 2rem 5% 0;
+    }
+
+    /* Dunkelroter Boden ohne Seitenränder */
+
+    .hero::after {
+        content: "";
+        position: absolute;
+
+        left: calc(-1 * var(--seitenabstand));
+        right: calc(-1 * var(--seitenabstand));
+        bottom: 0;
+
+        height: 22%;
+        background-color: var(--farbe-dunkel);
+        z-index: 0;
+    }
+
+    /* Überschrift */
+
+    .hero-text {
+        position: relative;
+        width: 100%;
+        z-index: 2;
+
+        transform: none;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        margin: 0;
+        font-weight: 400;
+        line-height: 0.68;
+    }
+
+    .hero-blumen {
+        display: block;
+        font-size: clamp(6rem, 29vw, 8rem);
+    }
+
+    .hero-vase {
+        display: block;
+        font-size: clamp(6rem, 32vw, 9rem);
+    }
+
+    /* Jetzt-entdecken-Button */
+
+    .hero-text .hero-button {
+        display: block;
+        width: fit-content;
+
+        margin: 2rem 5% 0 auto;
+        padding: 0.5rem 1rem;
+    }
+
+    /* Hero-Bild proportional zur Bildschirmbreite */
+
+    .hero-bild {
+        position: absolute;
+        left: 50%;
+        right: auto;
+        bottom: 0;
+
+        width: 100%;
+        max-width: none;
+        height: auto;
+        margin: 0;
+
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    .hero-vase-bild {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 58svh;
+
+        object-fit: contain;
+        transform: none;
+        -webkit-user-drag: none;
+    }
+
+    /* ========================================
+       MOBILE – ZWEITE UND DRITTE ÜBERSCHRIFT
+    ======================================== */
+
+    .vase-info-text h2,
+    .bouquets h2 {
+        width: 100%;
+        margin: 0 0 0.5rem;
+        padding: 0;
+
+        text-align: left;
+        font-weight: 400;
+        line-height: 0.75;
+    }
+
+    /* Dekorative obere Zeile mit Einzug */
+
+    .vase-info-dekorativ,
+    .bouquets-dekorativ {
+        display: block;
+        padding-left: 3rem;
+        font-size: clamp(2.5rem, 10vw, 4rem);
+        text-align: left;
+    }
+
+    /* Untere Zeile linksbündig */
+
+    .vase-info-titel,
+    .bouquets-titel {
+        display: block;
+        padding-left: 0;
+        font-size: clamp(2.3rem, 8vw, 3.5rem);
+        text-align: left;
+    }
+
+    /* ========================================
+       MOBILE – ZWEITE SECTION
+    ======================================== */
+
+    .vase-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        height: auto;
+        min-height: calc(100svh - var(--header-hoehe));
+
+        padding: 2rem 5%;
+        gap: 0.75rem;
+    }
+
+    /* Inhalt anordnen */
+
+    .vase-info-text {
+        display: contents;
+    }
+
+    /* Überschrift */
+
+    .vase-info-text h2 {
+        order: 1;
+    }
+
+    /* Beschreibung */
+
+    .vase-info-text p {
+        order: 2;
+
+        width: 100%;
+        margin: 0 0 0.35rem;
+
+        font-size: 0.8rem;
+        line-height: 1.3;
+        text-align: left;
+    }
+
+    /* Blumenstrauss proportional zur Bildschirmgrösse */
+
+    .vase-info-bild {
+        order: 3;
+
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .vase-info-bild img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 35svh;
+        object-fit: contain;
+    }
+
+    /* Mehr-erfahren-Button */
+
+    .vase-info-button {
+        order: 4;
+        align-self: flex-start;
+
+        margin: 0.5rem 0 0;
+        padding: 0.45rem 0.9rem;
+    }
+
+    /* ========================================
+       MOBILE – DRITTE SECTION
+    ======================================== */
+
+    .bouquets {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+
+        padding: 2rem 5% 1rem;
+        gap: 1rem;
+    }
+
+    /* Dunkelroter Hintergrund ohne Seitenränder */
+
+    .bouquets::before {
+        content: "";
+        position: absolute;
+
+        top: 0;
+        left: calc(-1 * var(--seitenabstand));
+        right: calc(-1 * var(--seitenabstand));
+
+        height: 72%;
+        background-color: var(--farbe-dunkel);
+        z-index: 0;
+    }
+
+    /* Blumenstrauss proportional zur Bildschirmbreite */
+
+    .bouquets-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+        width: 85%;
+        max-width: none;
+        margin: 0 auto;
+        z-index: 1;
+    }
+
+    .bouquet {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+    }
+
+    .bouquet:not(:first-child) {
+        display: none;
+    }
+
+    /* Footer */
+
+    footer {
+        min-height: var(--footer-hoehe);
+        padding: 0 var(--seitenabstand);
+    }
+
+    footer a {
+        font-size: var(--button);
+    }
+
+}
+
+/* ========================================
+   MOBILE – KONTAKTSEITE
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Kontaktbereich */
+
+    .kontakt {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+
+        width: 100%;
+        height: auto;
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+
+        padding: 2rem 5%;
+        gap: 0;
+    }
+
+    .kontakt-inhalt {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        flex: 1 0 auto;
+        min-height: 0;
+    }
+
+    /* Überschrift */
+
+    .kontakt-inhalt h1 {
+        width: 100%;
+        margin: 0 0 2rem;
+        padding: 0;
+
+        font-weight: 400;
+        line-height: 0.75;
+        text-align: left;
+    }
+
+    .kontakt-dekorativ {
+        display: block;
+        padding-left: 3rem;
+        font-size: clamp(2.5rem, 10vw, 4rem);
+        text-align: left;
+    }
+
+    .kontakt-titel {
+        display: block;
+        padding-left: 0;
+        font-size: clamp(2.3rem, 8vw, 3.5rem);
+        text-align: left;
+    }
+
+    /* Einleitung */
+
+    .kontakt-einleitung {
+        width: 100%;
+        margin: 0 0 2rem;
+
+        font-size: 0.95rem;
+        line-height: 1.35;
+        text-align: left;
+    }
+
+    /* Formular */
+
+    .kontakt-formular {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        gap: 1.25rem;
+    }
+
+    /* Name und E-Mail */
+
+    .kontakt-formular-zeile {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+        gap: 1.25rem;
+    }
+
+    .kontakt-feld {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .kontakt-feld label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-size: 0.95rem;
+    }
+
+    .kontakt-feld input {
+        width: 100%;
+        min-width: 0;
+        padding: 0.25rem 0;
+
+        font-size: 0.95rem;
+        background: transparent;
+
+        border: none;
+        border-bottom: 1px solid var(--farbe-dunkel);
+        border-radius: 0;
+        outline: none;
+    }
+
+    /* Nachrichtenfeld */
+
+    .kontakt-nachricht {
+        width: 100%;
+    }
+
+    .kontakt-nachricht textarea {
+        display: block;
+        width: 100%;
+        height: 9rem;
+        min-height: 9rem;
+
+        padding: 1rem;
+        box-sizing: border-box;
+
+        font-size: 0.95rem;
+        background: transparent;
+        border: 1px solid var(--farbe-dunkel);
+        border-radius: 2rem;
+        outline: none;
+        resize: none;
+    }
+
+    /* Button und Icons in einer Zeile */
+
+    .kontakt-unten {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+        margin-top: 0.5rem;
+        gap: 1rem;
+    }
+
+    /* Senden-Button */
+
+    .kontakt-senden {
+        margin: 0;
+        padding: 0.5rem 1rem;
+        font-size: var(--button);
+    }
+
+    /* Kontakt-Icons */
+
+    .kontakt-details {
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+
+        width: auto;
+        margin: 0;
+        gap: 0.75rem;
+    }
+
+    /* Rosa Kacheln */
+
+    .kontakt-karte {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 3.4rem;
+        height: 3.4rem;
+        min-height: 0;
+
+        padding: 0;
+        flex-shrink: 0;
+
+        background-color: var(--farbe-rosa);
+        border-radius: 1rem;
+    }
+
+    /* Nur Symbole anzeigen */
+
+    .kontakt-karte img {
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        object-fit: contain;
+    }
+
+    .kontakt-karte > div {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   MOBILE – ÜBER MICH
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Gesamter Seitenaufbau */
+
+    .ueber-mich {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+
+        width: 100%;
+        height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+        min-height: 0;
+
+        padding: 2rem 5% 0;
+        gap: 1rem;
+    }
+
+    /* Textbereich */
+
+    .ueber-mich-text {
+        display: flex;
+        flex-direction: column;
+
+
+        width: 100%;
+        flex-shrink: 0;
+    }
+
+    /* Abstand unter der Beschreibung */
+
+    .ueber-mich-text p {
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    .ueber-mich-dekorativ {
+        padding-left: 3rem;
+    }
+
+    /* ========================================
+       INTERESSEN
+    ======================================== */
+
+    .ueber-mich-interessen {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        width: 100%;
+        gap: 3%;
+    }
+
+    /* Einzelne Kacheln */
+
+    .interesse {
+        width: 100%;
+        min-width: 0;
+        aspect-ratio: 1 / 1.15;
+
+        padding: 8%;
+        gap: 5%;
+
+        border-radius: 20%;
+        font-size: var(--button);
+        text-align: center;
+    }
+
+    /* Symbole */
+
+    .interesse img {
+        width: 55%;
+        height: 55%;
+        object-fit: contain;
+    }
+
+    /* ========================================
+       BILDBEREICH
+    ======================================== */
+
+    .ueber-mich-bild {
+        position: relative;
+        align-self: center;
+        flex: 1;
+        flex-shrink: 1;
+
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+    }
+
+    /* Hintergrundkreise */
+
+    .ueber-mich-hintergrund {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    /* Profilbild */
+
+    .ueber-mich-profil {
+        position: absolute;
+
+        left: 15%;
+        bottom: 0;
+
+        width: 75%;
+        height: 100%;
+
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    /* ========================================
+       BESCHRIFTUNGEN IM BILD
+    ======================================== */
+
+    .beschriftung {
+        position: absolute;
+        z-index: 3;
+    }
+
+    /* Michelle */
+
+    .michelle {
+        top: 20%;
+        left: 18%;
+    }
+
+    /* Rösi */
+
+    .roesi {
+        top: 45%;
+        left: 8%;
+    }
+
+
+}
+
+
+/* ========================================
+   MOBILE – IMPRESSUM
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Alle Inhalte untereinander */
+
+    .impressum-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .impressum-text,
+    .impressum-kontakt {
+        width: 100%;
+    }
+
+    /* Verantwortlich oben, Icons darunter */
+
+    .impressum-kontakt {
+        display: grid;
+        grid-template-columns: repeat(2, 3.4rem);
+        justify-content: start;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    /* Verantwortlich über beide Spalten */
+
+    .impressum-verantwortlich {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+
+    /* Zwei Icons nebeneinander */
+
+    .impressum-kontakt .kontakt-karte {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        width: 3.4rem;
+        height: 3.4rem;
+        min-height: 0;
+        padding: 0;
+        border-radius: 1rem;
+    }
+
+    .impressum-kontakt .kontakt-karte img {
+        width: 1.5rem;
+        height: 1.5rem;
+        object-fit: contain;
+    }
+
+    /* Texte bei den Icons ausblenden */
+
+    .impressum-kontakt .kontakt-karte > div {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 

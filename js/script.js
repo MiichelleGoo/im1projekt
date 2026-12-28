@@ -1,3 +1,4 @@
+
 /* Home-Seite immer ganz oben starten */
 
 history.scrollRestoration = "manual";
@@ -5,7 +6,6 @@ history.scrollRestoration = "manual";
 if (document.querySelector(".hero")) {
     window.addEventListener("pageshow", () => {
         window.scrollTo(0, 0);
-        i = 0;
     });
 }
 
@@ -36,15 +36,13 @@ if (themeButton) {
 }
 
 
-/* Button scrollen */
+/* Buttons: Sanft zur nächsten Section scrollen */
 
 document.querySelectorAll(".hero-button").forEach(button => {
     button.addEventListener("click", function () {
         const naechsteSection = button.closest("section").nextElementSibling;
 
         if (naechsteSection) {
-            i = sections.indexOf(naechsteSection);
-
             naechsteSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
@@ -52,37 +50,6 @@ document.querySelectorAll(".hero-button").forEach(button => {
         }
     });
 });
-
-
-/* Automatisches Scrollen von der Home-Seite */
-
-const sections = [...document.querySelectorAll("main > section")];
-let i = 0, scrolling = false;
-
-window.addEventListener("wheel", e => {
-    if (sections.length < 2) return;
-
-    e.preventDefault();
-    if (scrolling || !e.deltaY) return;
-
-    i = Math.max(0, Math.min(i + Math.sign(e.deltaY), sections.length - 1));
-    scrolling = true;
-
-    if (i === 0) {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    } else {
-        sections[i].scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
-
-    setTimeout(() => scrolling = false, 1200);
-}, { passive: false });
-
 
 
 /* Automatischer Blumenstrauss-Slider */
@@ -104,3 +71,30 @@ setInterval(() => {
 
     nummer = (nummer + 1) % 10;
 }, 4000);
+
+
+/* Burgermenü Mobile */
+
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#hauptnavigation");
+
+if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+        const offen = navigation.classList.toggle("menu-open");
+
+        menuButton.setAttribute("aria-expanded", offen);
+        menuButton.setAttribute(
+            "aria-label",
+            offen ? "Menü schliessen" : "Menü öffnen"
+        );
+    });
+
+    /* Menü beim Klicken auf einen Link schliessen */
+    navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navigation.classList.remove("menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Menü öffnen");
+        });
+    });
+}

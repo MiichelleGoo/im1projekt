@@ -9,7 +9,7 @@
     <title>Über mich</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261228-2">
 
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,14 +23,24 @@
 
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
-        <span class="mond-symbol">☾</span>
-        <span class="sonne-symbol">☀</span>
+        <span class="mond-symbol">☾&#xFE0E;</span>
+        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+
+    <!-- Burgermenü für Mobile -->
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="hauptnavigation">
+        <span></span>
+        <span></span>
+        <span></span>
     </button>
 
     <!-- Navigation -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="ueber-mich.html" class="active">Über mich</a>
+    <nav id="hauptnavigation">
+        <a href="index.html" >Home</a>
+        <a href="ueber-mich.html"class="active">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
 

@@ -1,65 +1,81 @@
+
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Home</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css">
-
-
-    <!-- Schriftart -->
+    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
-
 </head>
+
 <body>
 
 <header>
-    <button class="sonne-mond" type="button">
-        <span class="mond-symbol">☾</span>
-        <span class="sonne-symbol">☀</span>
+
+    <!-- Dark-/Lightmode-Button -->
+    <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
+        <span class="mond-symbol">☾&#xFE0E;</span>
+        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+
+    <!-- Burgermenü für Mobile -->
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="hauptnavigation">
+        <span></span>
+        <span></span>
+        <span></span>
     </button>
-    <nav>
+
+    <!-- Navigation -->
+    <nav id="hauptnavigation">
         <a href="index.html" class="active">Home</a>
         <a href="ueber-mich.html">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
+
 </header>
 
 <main>
-                <section class="hero">
 
-                    <!-- Überschrift und Button -->
-                    <div class="hero-text">
-                        <h1>
-                            <span class="hero-blumen">Blumen</span>
-                            <span class="hero-vase">Vase</span>
-                        </h1>
+    <!-- Erste Section: Hero -->
+    <section class="hero">
 
-                        <button class="hero-button" type="button">
-                            Jetzt entdecken
-                        </button>
-                    </div>
+        <!-- Überschrift und Button -->
+        <div class="hero-text">
 
-                    <!-- Vase mit Hintergrund und Schatten -->
-                    <div class="hero-bild">
-                        <img src="img/hero-home_vase.png"
-                             alt="Rosa Blumenvase"
-                             class="hero-vase-bild">
-                    </div>
+            <h1>
+                <span class="hero-blumen">Blumen</span>
+                <span class="hero-vase">Vase</span>
+            </h1>
 
-                </section>
+            <button class="hero-button" type="button">
+                Jetzt entdecken
+            </button>
 
-    <!-- Mehr als eine Vase -->
+        </div>
 
+        <!-- Vase mit Hintergrund und Schatten -->
+        <div class="hero-bild">
+            <img src="img/hero-home_vase.png"
+                 alt="Rosa Blumenvase"
+                 class="hero-vase-bild">
+        </div>
+
+    </section>
+
+    <!-- Zweite Section: Mehr als eine Vase -->
     <section class="vase-info">
 
-        <!-- Text -->
+        <!-- Textbereich -->
         <div class="vase-info-text">
 
             <h2>
@@ -89,7 +105,7 @@
 
         </div>
 
-        <!-- Vase mit Blumenstrauss -->
+        <!-- Blumenstrauss -->
         <div class="vase-info-bild">
             <img src="img/home-grosser-strauss.png"
                  alt="Rosa Vase mit einem bunten Blumenstrauss">
@@ -97,9 +113,7 @@
 
     </section>
 
-
-    <!-- Viele Bouquets, eine Vase -->
-
+    <!-- Dritte Section: Viele Bouquets, eine Vase -->
     <section class="bouquets">
 
         <!-- Überschrift -->
@@ -155,16 +169,14 @@
 
     </section>
 
-
-
-
-
 </main>
 
+<!-- Footer -->
 <footer>
     <a href="impressum.html">Impressum</a>
 </footer>
-    <!-- JavaScript verknüpfen -->
-    <script src="js/script.js"></script>
+
+<!-- JavaScript verknüpfen -->
+<script src="js/script.js?v=20261228-2"></script>
 </body>
 </html>
