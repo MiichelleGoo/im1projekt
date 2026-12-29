@@ -285,6 +285,7 @@ main {
     flex-direction: column;
     gap: 0.15rem;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .kontakt-karte-titel {

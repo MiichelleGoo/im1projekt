@@ -35,7 +35,7 @@
 .ueber-mich-interessen {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    gap: clamp(0.4rem, 1vw, 1rem);
 }
 
 .interesse {
@@ -45,14 +45,15 @@
     align-items: center;
     gap: 0.5rem;
 
+    min-width: 0;
     aspect-ratio: 1 / 1.15;
-    padding: 0.5rem;
+    padding: 0.25rem;
 
     background-color: #E4B7B4;
     border-radius: 2rem;
 
     font-family: var(--schrift-standard);
-    font-size: var(--p);
+    font-size: clamp(0.65rem, 1.3vw, var(--p));
     color: #4F2B2C;
 }
 
