@@ -1,0 +1,342 @@
+/* ========================================
+   HOME.CSS – nur für die Startseite
+======================================== */
+
+/* ========================================
+   ERSTE SECTION – HERO
+======================================== */
+
+.hero {
+    --boden-hoehe: 24%;
+    --vase-ueberlappung: 10%;
+
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    height: calc(100dvh - var(--header-hoehe));
+    padding: 0 5%;
+}
+
+/* Dunkelroter Boden */
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: calc(-1 * var(--seitenabstand));
+    right: calc(-1 * var(--seitenabstand));
+
+    height: var(--boden-hoehe);
+    background-color: var(--farbe-dunkel);
+    z-index: 0;
+}
+
+/* Text: Der Titel ist grösser als die anderen Überschriften */
+
+.hero-text {
+    position: relative;
+    width: 50%;
+    z-index: 2;
+    transform: translateY(-15%);
+}
+
+.hero h1 {
+    margin-bottom: 4rem;
+    line-height: 0.65;
+}
+
+.hero .dekorativ {
+    padding-left: 0;
+    font-size: var(--h1-1);
+}
+
+.hero .serifen {
+    font-size: var(--h1-2);
+}
+
+/* Bild */
+
+.hero-bild {
+    position: absolute;
+
+    right: 5%;
+    bottom: calc(var(--boden-hoehe) - var(--vase-ueberlappung));
+
+    width: 45%;
+    z-index: 1;
+}
+
+.hero-vase-bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65dvh;
+    object-fit: contain;
+
+    transform: translateY(5%);
+}
+
+/* ========================================
+   ZWEITE SECTION – MEHR ALS EINE VASE
+======================================== */
+
+.vase-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 100dvh;
+    padding: 5%;
+    gap: 5%;
+}
+
+.vase-info-text {
+    width: 50%;
+}
+
+.vase-info-bild {
+    width: 45%;
+}
+
+.vase-info-bild img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 80dvh;
+    object-fit: contain;
+}
+
+/* ========================================
+   DRITTE SECTION – VIELE BOUQUETS
+======================================== */
+
+.bouquets {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
+    padding: calc(var(--header-hoehe) + 1.5rem) 5% 3%;
+}
+
+/* Dunkelroter Hintergrund */
+
+.bouquets::before {
+    content: "";
+    position: absolute;
+
+    top: var(--header-hoehe);
+    left: calc(-1 * var(--seitenabstand));
+    right: calc(-1 * var(--seitenabstand));
+
+    height: 62%;
+    background-color: var(--farbe-dunkel);
+    z-index: 0;
+}
+
+/* Inhalt liegt über dem Hintergrund */
+
+.bouquets h2,
+.bouquets-grid {
+    position: relative;
+    z-index: 1;
+}
+
+/* Nur die Farben sind hier heller */
+
+.bouquets .dekorativ {
+    color: var(--farbe-rosa);
+}
+
+.bouquets .serifen {
+    color: var(--farbe-hell);
+}
+
+/* Grid mit vier Spalten */
+
+.bouquets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3%;
+}
+
+.bouquet {
+    position: relative;
+    aspect-ratio: 3 / 4;
+}
+
+/* Blumensträusse im Hintergrund */
+
+.bouquet-blumen {
+    position: absolute;
+    top: 4%;
+    left: 0;
+
+    width: 100%;
+    height: 68%;
+
+    object-fit: contain;
+    z-index: 1;
+
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Vasen bleiben fest im Vordergrund */
+
+.bouquet-vase {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 85%;
+    height: 55%;
+
+    object-fit: contain;
+    z-index: 2;
+}
+
+/* Schatten unter den Vasen */
+
+.bouquet::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 17.5%;
+
+    width: 65%;
+    height: 5%;
+
+    background-color: #000000;
+    opacity: 0.35;
+    filter: blur(1rem);
+    border-radius: 50%;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   MOBILE – STARTSEITE
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Scrollposition unter dem Header */
+
+    .hero,
+    .vase-info,
+    .bouquets {
+        scroll-margin-top: var(--header-hoehe);
+    }
+
+    /* Erste Section */
+
+    .hero {
+        --boden-hoehe: 22%;
+
+        align-items: flex-start;
+        height: calc(100svh - var(--header-hoehe));
+        padding: 2rem 5% 0;
+    }
+
+    .hero-text {
+        width: 100%;
+        transform: none;
+        text-align: center;
+    }
+
+    .hero h1 {
+        margin-bottom: 1.5rem;
+    }
+
+    .hero .button {
+        display: block;
+        margin-left: auto;
+        margin-right: 5%;
+    }
+
+    .hero-bild {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+    }
+
+    .hero-vase-bild {
+        max-height: 58svh;
+        transform: none;
+    }
+
+    /* Zweite Section: Text, Bild und Button untereinander */
+
+    .vase-info {
+        flex-direction: column;
+        justify-content: flex-start;
+
+        min-height: calc(100svh - var(--header-hoehe));
+        padding: 3.5rem 5% 2rem;
+        gap: 0.75rem;
+    }
+
+    .vase-info-text {
+        display: contents;
+    }
+
+    .vase-info h2 {
+        width: 100%;
+    }
+
+    .vase-info p {
+        margin-bottom: 0.35rem;
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .vase-info-bild {
+        width: 100%;
+        margin-top: -1.25rem;
+    }
+
+    .vase-info-bild img {
+        max-height: 35svh;
+    }
+
+    .vase-info .button {
+        order: 1;
+        align-self: flex-start;
+        margin-top: 0;
+    }
+
+    /* Dritte Section: nur ein Blumenstrauss */
+
+    .bouquets {
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+        justify-content: flex-start;
+        padding: 3.5rem 5% 1rem;
+        gap: 1rem;
+    }
+
+    .bouquets::before {
+        top: 0;
+        height: 72%;
+    }
+
+    .bouquets-grid {
+        grid-template-columns: 1fr;
+        width: 115%;
+        align-self: center;
+        margin: auto 0 0;
+    }
+
+    .bouquet:not(:first-child) {
+        display: none;
+    }
+}

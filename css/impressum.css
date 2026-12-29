@@ -1,0 +1,102 @@
+/* ========================================
+   IMPRESSUM.CSS – nur für das Impressum
+======================================== */
+
+/* Aufbau */
+
+.impressum {
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
+    padding: 2rem 5% 3rem;
+}
+
+/* Zweispaltiges Layout */
+
+.impressum-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8%;
+}
+
+/* Linke Spalte */
+
+.impressum-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    width: 65%;
+}
+
+/* Rechte Spalte */
+
+.impressum-kontakt {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    width: 30%;
+}
+
+/* Abschnitte mit kleiner Überschrift */
+
+.impressum-abschnitt h3 {
+    margin: 0 0 0.5rem;
+
+    font-family: var(--schrift-standard);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--farbe-dunkel);
+}
+
+.impressum-abschnitt p {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   MOBILE – IMPRESSUM
+======================================== */
+
+@media (max-width: 767px) {
+
+    .impressum {
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+    }
+
+    .impressum h2 {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Alle Inhalte untereinander */
+
+    .impressum-layout {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .impressum-text,
+    .impressum-kontakt {
+        width: 100%;
+    }
+
+    .impressum-abschnitt h3 {
+        font-size: 1.1rem;
+    }
+
+    /* Zwei Kacheln nebeneinander, Text darüber */
+
+    .impressum-kontakt {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .impressum-kontakt .impressum-abschnitt {
+        width: 100%;
+    }
+}

@@ -1,0 +1,47 @@
+/* ========================================
+   BESTAETIGUNG.CSS – nur für die Bestätigungsseite
+======================================== */
+
+/* Aufbau: Text oben, Button unten */
+
+.bestaetigung {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
+    padding: 5rem 5% 3rem;
+}
+
+/* Text */
+
+.bestaetigung-inhalt {
+    max-width: 38rem;
+}
+
+.bestaetigung strong {
+    display: block;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   MOBILE – BESTÄTIGUNG
+======================================== */
+
+@media (max-width: 767px) {
+
+    .bestaetigung {
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+        padding: 2rem 5%;
+    }
+
+    .bestaetigung h2 {
+        margin-bottom: 1.5rem;
+    }
+}

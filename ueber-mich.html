@@ -1,22 +1,21 @@
-
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ich bin Michelle, Mediamatikerin und Studentin im Bereich Multimedia Production.">
     <title>Über mich</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <link rel="stylesheet" href="css/style.css?v=20261229-2">
+    <link rel="stylesheet" href="css/ueber-mich.css?v=20261229-7">
 
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500;700&amp;family=Kapakana&amp;display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <header>
@@ -24,7 +23,8 @@
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
         <span class="mond-symbol">☾&#xFE0E;</span>
-        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+        <span class="sonne-symbol">☀&#xFE0E;</span>
+    </button>
 
     <!-- Burgermenü für Mobile -->
     <button class="menu-toggle"
@@ -38,9 +38,9 @@
     </button>
 
     <!-- Navigation -->
-    <nav id="hauptnavigation">
-        <a href="index.html" >Home</a>
-        <a href="ueber-mich.html"class="active">Über mich</a>
+    <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="index.html">Home</a>
+        <a href="ueber-mich.html" class="active" aria-current="page">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
 
@@ -55,10 +55,10 @@
         <div class="ueber-mich-text">
 
             <!-- Überschrift -->
-            <h1>
-                <span class="ueber-mich-dekorativ">über</span>
-                <span class="ueber-mich-titel">mich</span>
-            </h1>
+            <h2>
+                <span class="dekorativ">über</span>
+                <span class="serifen">mich</span>
+            </h2>
 
             <!-- Beschreibung -->
             <p>
@@ -109,7 +109,6 @@
                  alt=""
                  class="ueber-mich-hintergrund">
 
-
             <!-- Beschriftungen -->
             <span class="beschriftung michelle">
                 Michelle —
@@ -136,7 +135,7 @@
 </footer>
 
 <!-- JavaScript verknüpfen -->
-<script src="js/script.js"></script>
+<script src="js/script.js?v=20261229-2"></script>
 
 </body>
 </html>

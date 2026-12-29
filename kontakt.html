@@ -1,31 +1,30 @@
-
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontaktiere mich über das Formular oder per E-Mail. Ich freue mich auf deine Nachricht.">
     <title>Kontakt</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <link rel="stylesheet" href="css/style.css?v=20261229-2">
+    <link rel="stylesheet" href="css/kontakt.css?v=20261229-2">
 
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500;700&amp;family=Kapakana&amp;display=swap" rel="stylesheet">
 </head>
-<body>
 
+<body>
 
 <header>
 
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
         <span class="mond-symbol">☾&#xFE0E;</span>
-        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+        <span class="sonne-symbol">☀&#xFE0E;</span>
+    </button>
 
     <!-- Burgermenü für Mobile -->
     <button class="menu-toggle"
@@ -39,10 +38,10 @@
     </button>
 
     <!-- Navigation -->
-    <nav id="hauptnavigation">
-        <a href="index.html" >Home</a>
+    <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="index.html">Home</a>
         <a href="ueber-mich.html">Über mich</a>
-        <a href="kontakt.html"class="active">Kontakt</a>
+        <a href="kontakt.html" class="active" aria-current="page">Kontakt</a>
     </nav>
 
 </header>
@@ -57,18 +56,18 @@
 
             <!-- Überschrift -->
             <h2>
-                <span class="kontakt-dekorativ">kontaktier</span>
-                <span class="kontakt-titel">mich</span>
+                <span class="dekorativ">kontaktier</span>
+                <span class="serifen">mich</span>
             </h2>
 
             <!-- Einleitung -->
-            <p class="kontakt-einleitung">
+            <p>
                 Schön, dass du hier bist!
                 Ich freue mich auf deine Nachricht.
             </p>
 
             <!-- Kontaktformular -->
-            <!-- Nur Simulation, kein E-Mail-Versand -->
+            <!-- Nur Simulation: Die Felder haben kein name-Attribut, es werden keine Daten übertragen -->
             <form class="kontakt-formular"
                   action="bestaetigung.html"
                   method="get">
@@ -108,7 +107,7 @@
                 </div>
 
                 <!-- Nachricht -->
-                <div class="kontakt-feld kontakt-nachricht">
+                <div class="kontakt-feld">
                     <textarea
                             id="kontakt-text"
                             placeholder="Nachricht"
@@ -118,7 +117,7 @@
                 </div>
 
                 <!-- Senden -->
-                <button class="kontakt-senden" type="submit">
+                <button class="button" type="submit">
                     senden
                 </button>
 
@@ -150,9 +149,9 @@
 
                 <img src="img/breif.png" alt="">
 
-                <div class="kontakt-karte-titel">
-                    <span>E-Mail</span>
-                    <span>Michelle.Gosteli@students.fhgr.ch</span>
+                <div>
+                    <span class="kontakt-karte-titel">E-Mail</span>
+                    <span>Michelle.Gosteli@<wbr>students.fhgr.ch</span>
                 </div>
 
             </a>
@@ -169,7 +168,7 @@
 </footer>
 
 <!-- JavaScript verknüpfen -->
-<script src="js/script.js"></script>
+<script src="js/script.js?v=20261229-2"></script>
 
 </body>
 </html>

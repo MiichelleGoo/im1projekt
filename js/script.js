@@ -1,15 +1,3 @@
-
-/* Home-Seite immer ganz oben starten */
-
-history.scrollRestoration = "manual";
-
-if (document.querySelector(".hero")) {
-    window.addEventListener("pageshow", () => {
-        window.scrollTo(0, 0);
-    });
-}
-
-
 /* Lightmode und Darkmode */
 
 const themeButton = document.querySelector(".sonne-mond");
@@ -38,8 +26,8 @@ if (themeButton) {
 
 /* Buttons: Sanft zur nächsten Section scrollen */
 
-document.querySelectorAll(".hero-button").forEach(button => {
-    button.addEventListener("click", function () {
+document.querySelectorAll(".button").forEach(button => {
+    button.addEventListener("click", () => {
         const naechsteSection = button.closest("section").nextElementSibling;
 
         if (naechsteSection) {

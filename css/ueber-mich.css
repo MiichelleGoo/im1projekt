@@ -1,0 +1,195 @@
+/* ========================================
+   UEBER-MICH.CSS – nur für die Seite Über mich
+======================================== */
+
+/* Aufbau */
+
+.ueber-mich {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: calc(
+            100dvh - var(--header-hoehe) - var(--footer-hoehe)
+    );
+    padding: 0 5%;
+    gap: 5%;
+}
+
+/* Linker Textbereich */
+
+.ueber-mich-text {
+    width: 42%;
+    padding: 2rem 0;
+}
+
+/* Beschreibung */
+
+.ueber-mich-text p {
+    max-width: 32rem;
+    margin-bottom: 3rem;
+}
+
+/* Interessenkacheln */
+
+.ueber-mich-interessen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.interesse {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    aspect-ratio: 1 / 1.15;
+    padding: 0.5rem;
+
+    background-color: #E4B7B4;
+    border-radius: 2rem;
+
+    font-family: var(--schrift-standard);
+    font-size: var(--p);
+    color: #4F2B2C;
+}
+
+.interesse img {
+    width: 55%;
+    height: 55%;
+    object-fit: contain;
+}
+
+/* Rechter Bildbereich */
+
+.ueber-mich-bild {
+    position: relative;
+    align-self: stretch;
+    width: 53%;
+}
+
+/* Hintergrund mit Kreisen */
+
+.ueber-mich-hintergrund {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    z-index: 0;
+}
+
+/* Freigestelltes Profilbild */
+
+.ueber-mich-profil {
+    position: absolute;
+
+    bottom: 0;
+    left: 15%;
+
+    width: 75%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 2;
+}
+
+/* Beschriftungen */
+
+.beschriftung {
+    position: absolute;
+    z-index: 3;
+
+    font-family: var(--schrift-standard);
+    font-size: var(--button);
+    color: var(--farbe-dunkel);
+}
+
+.michelle {
+    top: 20%;
+    left: 15%;
+}
+
+.roesi {
+    top: 45%;
+    left: 5%;
+}
+
+
+/* ========================================
+   MOBILE – ÜBER MICH
+======================================== */
+
+@media (max-width: 767px) {
+
+    /* Gesamter Seitenaufbau */
+
+    .ueber-mich {
+        flex-direction: column;
+        align-items: stretch;
+
+        min-height: calc(
+                100svh - var(--header-hoehe) - var(--footer-hoehe)
+        );
+
+        padding: 2rem 5% 0;
+        gap: 1rem;
+    }
+
+    /* Textbereich */
+
+    .ueber-mich-text {
+        width: 100%;
+        padding: 0;
+    }
+
+    .ueber-mich h2 {
+        margin-bottom: 1.5rem;
+    }
+
+    .ueber-mich-text p {
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Interessen */
+
+    .ueber-mich-interessen {
+        gap: 3%;
+    }
+
+    .interesse {
+        padding: 8%;
+        gap: 5%;
+
+        border-radius: 20%;
+        font-size: var(--button);
+        text-align: center;
+    }
+
+    /* Bildbereich */
+
+    .ueber-mich-bild {
+        flex: 1;
+        width: 100%;
+        min-height: 17rem;
+    }
+
+    .ueber-mich-hintergrund {
+        object-position: center bottom;
+    }
+
+    /* Beschriftungen im Bild */
+
+    .michelle {
+        top: 8%;
+        left: 27%;
+    }
+
+    .roesi {
+        left: 8%;
+    }
+}

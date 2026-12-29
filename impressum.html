@@ -1,20 +1,19 @@
-
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Impressum und Angaben zur Verwendung von künstlicher Intelligenz auf dieser Website.">
     <title>Impressum</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <link rel="stylesheet" href="css/style.css?v=20261229-2">
+    <link rel="stylesheet" href="css/impressum.css?v=20261229-2">
 
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500;700&amp;family=Kapakana&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -24,7 +23,8 @@
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
         <span class="mond-symbol">☾&#xFE0E;</span>
-        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+        <span class="sonne-symbol">☀&#xFE0E;</span>
+    </button>
 
     <!-- Burgermenü für Mobile -->
     <button class="menu-toggle"
@@ -38,8 +38,8 @@
     </button>
 
     <!-- Navigation -->
-    <nav id="hauptnavigation">
-        <a href="index.html" >Home</a>
+    <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="index.html">Home</a>
         <a href="ueber-mich.html">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
@@ -52,7 +52,7 @@
     <section class="impressum">
 
         <!-- Hauptüberschrift -->
-        <h2>Impressum</h2>
+        <h2 class="serifen">Impressum</h2>
 
         <!-- Zweispaltiger Inhalt -->
         <div class="impressum-layout">
@@ -84,15 +84,13 @@
                     </p>
                 </div>
 
-
-
             </div>
 
             <!-- Rechte Spalte -->
             <div class="impressum-kontakt">
 
                 <!-- Verantwortliche Person -->
-                <div class="impressum-verantwortlich">
+                <div class="impressum-abschnitt">
                     <h3>Verantwortlich für diese Website</h3>
                     <p>Michelle Gosteli</p>
                 </div>
@@ -120,7 +118,7 @@
 
                     <div>
                         <span class="kontakt-karte-titel">E-Mail</span>
-                        <span>Michelle.Gosteli@students.fhgr.ch</span>
+                        <span>Michelle.Gosteli@<wbr>students.fhgr.ch</span>
                     </div>
 
                 </a>
@@ -139,7 +137,7 @@
 </footer>
 
 <!-- JavaScript verknüpfen -->
-<script src="js/script.js"></script>
+<script src="js/script.js?v=20261229-2"></script>
 
 </body>
 </html>

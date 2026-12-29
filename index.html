@@ -1,18 +1,19 @@
-
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Home</title>
+    <meta name="description" content="Eine Website über meine rosa Blumenvase und die vielen Blumensträusse, die darin Platz finden.">
+    <title>Blumenvase</title>
 
     <!-- CSS verknüpfen -->
-    <link rel="stylesheet" href="css/style.css?v=20261228-2">
+    <link rel="stylesheet" href="css/style.css?v=20261229-4">
+    <link rel="stylesheet" href="css/home.css?v=20261229-13">
+
     <!-- Schriftarten -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalnia&family=Kapakana&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;500&amp;family=Kapakana&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -22,7 +23,8 @@
     <!-- Dark-/Lightmode-Button -->
     <button class="sonne-mond" type="button" aria-label="Darkmode aktivieren">
         <span class="mond-symbol">☾&#xFE0E;</span>
-        <span class="sonne-symbol">☀&#xFE0E;</span>    </button>
+        <span class="sonne-symbol">☀&#xFE0E;</span>
+    </button>
 
     <!-- Burgermenü für Mobile -->
     <button class="menu-toggle"
@@ -30,14 +32,15 @@
             aria-label="Menü öffnen"
             aria-expanded="false"
             aria-controls="hauptnavigation">
+        <!-- Burgerstriche -->
         <span></span>
         <span></span>
         <span></span>
     </button>
 
     <!-- Navigation -->
-    <nav id="hauptnavigation">
-        <a href="index.html" class="active">Home</a>
+    <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="ueber-mich.html">Über mich</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
@@ -46,18 +49,18 @@
 
 <main>
 
-    <!-- Erste Section: Hero -->
+    <!-- 1. Section: Hero -->
     <section class="hero">
 
         <!-- Überschrift und Button -->
         <div class="hero-text">
 
             <h1>
-                <span class="hero-blumen">Blumen</span>
-                <span class="hero-vase">Vase</span>
+                <span class="dekorativ">Blumen</span>
+                <span class="serifen">Vase</span>
             </h1>
 
-            <button class="hero-button" type="button">
+            <button class="button" type="button">
                 Jetzt entdecken
             </button>
 
@@ -72,15 +75,15 @@
 
     </section>
 
-    <!-- Zweite Section: Mehr als eine Vase -->
+    <!-- 2. Section: Mehr als eine Vase -->
     <section class="vase-info">
 
         <!-- Textbereich -->
         <div class="vase-info-text">
 
             <h2>
-                <span class="vase-info-dekorativ">mehr als</span>
-                <span class="vase-info-titel">eine Vase</span>
+                <span class="dekorativ">mehr als</span>
+                <span class="serifen">eine Vase</span>
             </h2>
 
             <p>
@@ -99,7 +102,7 @@
                 und ihren ganz eigenen Charakter bekommt.
             </p>
 
-            <button class="hero-button vase-info-button" type="button">
+            <button class="button" type="button">
                 mehr erfahren
             </button>
 
@@ -113,16 +116,17 @@
 
     </section>
 
-    <!-- Dritte Section: Viele Bouquets, eine Vase -->
+    <!-- 3. Section: Viele Bouquets, eine Vase -->
     <section class="bouquets">
 
         <!-- Überschrift -->
         <h2>
-            <span class="bouquets-dekorativ">viele Bouquets</span>
-            <span class="bouquets-titel">eine Vase</span>
+            <span class="dekorativ">viele Bouquets</span>
+            <span class="serifen">eine Vase</span>
         </h2>
 
         <!-- Grid mit vier Blumensträussen -->
+        <!-- Die Vase wiederholt sich, darum ist ihr alt-Text leer -->
         <div class="bouquets-grid">
 
             <div class="bouquet">
@@ -131,7 +135,7 @@
                      class="bouquet-blumen">
 
                 <img src="img/vase.png"
-                     alt="Rosa Vase"
+                     alt=""
                      class="bouquet-vase">
             </div>
 
@@ -141,7 +145,7 @@
                      class="bouquet-blumen">
 
                 <img src="img/vase.png"
-                     alt="Rosa Vase"
+                     alt=""
                      class="bouquet-vase">
             </div>
 
@@ -151,7 +155,7 @@
                      class="bouquet-blumen">
 
                 <img src="img/vase.png"
-                     alt="Rosa Vase"
+                     alt=""
                      class="bouquet-vase">
             </div>
 
@@ -161,7 +165,7 @@
                      class="bouquet-blumen">
 
                 <img src="img/vase.png"
-                     alt="Rosa Vase"
+                     alt=""
                      class="bouquet-vase">
             </div>
 
@@ -177,6 +181,6 @@
 </footer>
 
 <!-- JavaScript verknüpfen -->
-<script src="js/script.js?v=20261228-2"></script>
+<script src="js/script.js?v=20261229-2"></script>
 </body>
 </html>
